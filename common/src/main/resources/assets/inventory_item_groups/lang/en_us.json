@@ -65,6 +65,8 @@
     "group_name.inventory_item_groups.leaves": "Leaves",
     "group_name.inventory_item_groups.coral_blocks": "Coral Blocks",
     "group_name.inventory_item_groups.coral_decorations": "Coral Decorations",
+    "group_name.inventory_item_groups.dirt": "Dirt",
+    "group_name.inventory_item_groups.ice": "Ice",
     "group_name.inventory_item_groups.stone": "Stone",
 
     "group_name.inventory_item_groups.lanterns": "Lanterns",

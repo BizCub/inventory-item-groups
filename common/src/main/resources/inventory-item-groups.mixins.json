@@ -6,7 +6,7 @@
         "CreativeModeInventoryScreenMixin"
     ],
     "client": [
-        "AbstractContainerScreenMixin",
+        "SlotWidgetMixin",
         "ItemPickerMenuMixin",
         "MinecraftMixin"
     ],

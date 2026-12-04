@@ -65,6 +65,8 @@
     "group_name.inventory_item_groups.leaves": "Листья",
     "group_name.inventory_item_groups.coral_blocks": "Коралловые блоки",
     "group_name.inventory_item_groups.coral_decorations": "Коралловые украшения",
+    "group_name.inventory_item_groups.dirt": "Земля",
+    "group_name.inventory_item_groups.ice": "Лёд",
     "group_name.inventory_item_groups.stone": "Камень",
 
     "group_name.inventory_item_groups.lanterns": "Фонари",

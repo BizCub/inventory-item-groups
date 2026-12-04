@@ -194,6 +194,8 @@ public class Main {
         addGroup(defaults, tabId, "cushions", List.of("_cushion"));
 
         tabId = "minecraft:natural_blocks";
+        addGroup(defaults, tabId, "dirt", List.of("grass_block", "podzol", "mycelium", "dirt", "farmland"));
+        addGroup(defaults, tabId, "ice", List.of(":ice", "packed_ice", "blue_ice", "brittle_ice"), List.of("ice_crystal"));
         addGroup(defaults, tabId, "ores", List.of("_ore", "debris", "raw_"));
         addGroup(defaults, tabId, "mushrooms", List.of("mushroom", "fungus"));
         addGroup(defaults, tabId, "saplings", List.of("sapling", "propagule"));

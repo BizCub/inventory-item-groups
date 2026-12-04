@@ -8,5 +8,5 @@ pluginManagement {
 }
 
 plugins {
-    id("io.github.bizcub.multiloader") version "0.10+"
+    id("io.github.bizcub.multiloader") version "0.11+"
 }
