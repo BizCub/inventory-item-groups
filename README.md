@@ -49,7 +49,7 @@ File path: assets\minecraft\lang\en_us.json
 
 ## Other
 
-* The Fabric API is required so that the game displays the translation keys instead of their values. This is because Fabric Loader doesn't load mod resources by default.
+* Fabric API is required on Fabric so the game can load the mod's translations and display the translated group names.
 
 ## 🤝 Support
 <a href='https://ko-fi.com/X8X71FI3YO' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://i.postimg.cc/SQ5ZLKg5/support-me-on-kofi-beige.png' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
