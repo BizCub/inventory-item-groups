@@ -13,6 +13,7 @@ import net.minecraft.world.item.*;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class Main {
     public static final String MOD_ID = "inventory_item_groups";
@@ -150,7 +151,27 @@ public class Main {
         groups.removeIf(group -> group.getItems().size() < 3);
     }
 
+    private static final List<Supplier<List<ItemGroup>>> DEFAULT_GROUPS_BY_VERSION = List.of(
+            Main::getInitialDefaultGroups
+    );
+
+    public static int getDefaultGroupsVersion() {
+        return DEFAULT_GROUPS_BY_VERSION.size();
+    }
+
     public static List<ItemGroup> getDefaultGroups() {
+        return getDefaultGroupsAddedAfter(0);
+    }
+
+    public static List<ItemGroup> getDefaultGroupsAddedAfter(int version) {
+        List<ItemGroup> defaults = new ArrayList<>();
+        for (var additions : DEFAULT_GROUPS_BY_VERSION.subList(version, getDefaultGroupsVersion())) {
+            defaults.addAll(additions.get());
+        }
+        return defaults;
+    }
+
+    private static List<ItemGroup> getInitialDefaultGroups() {
         List<ItemGroup> defaults = new ArrayList<>();
 
         String tabId = "minecraft:building_blocks";

@@ -6,12 +6,22 @@ import io.github.bizcub.simpleConfigLib.autoconfig.ConfigSide;
 import io.github.bizcub.simpleConfigLib.autoconfig.annotation.*;
 import net.minecraft.network.chat.Component;
 
+import java.util.ArrayList;
 import java.util.List;
 
-@AutoConfig(name = Main.MOD_ID, fileName = Main.MOD_ID + "_scl", side = ConfigSide.CLIENT, translate = true, snakeCaseKeys = true)
+@AutoConfig(name = Main.MOD_ID, side = ConfigSide.CLIENT, translate = true, snakeCaseKeys = true)
 public class SimpleConfig implements Config {
+    private static final int LEGACY_GROUPS_VERSION = 1;
+
+    @HiddenInGui
+    private int groupsVersion;
+
     public static ConfigHolder<SimpleConfig> getInstance() {
-        return ConfigHolder.register(SimpleConfig.class);
+        var holder = ConfigHolder.register(SimpleConfig.class);
+        if (holder.get().migrateGroups()) {
+            holder.save();
+        }
+        return holder;
     }
 
     @EnumConfig(translate = true)
@@ -25,6 +35,24 @@ public class SimpleConfig implements Config {
 
     @ListConfig(editable = false)
     public List<Component> idOfMenuTabs = Main.getTabIds();
+
+    private boolean migrateGroups() {
+        int currentVersion = Main.getDefaultGroupsVersion();
+        if (groupsVersion >= currentVersion) {
+            return false;
+        }
+
+        var updatedGroups = new ArrayList<>(groups);
+        for (ItemGroup addition : Main.getDefaultGroupsAddedAfter(Math.max(groupsVersion, LEGACY_GROUPS_VERSION))) {
+            if (updatedGroups.stream().noneMatch(group -> group != null
+                    && addition.tabId.equals(group.tabId) && addition.groupName.equals(group.groupName))) {
+                updatedGroups.add(addition);
+            }
+        }
+        groups = updatedGroups;
+        groupsVersion = currentVersion;
+        return true;
+    }
 
     @Override
     public Sort sort() {
