@@ -15,8 +15,11 @@
     "text.inventory_item_groups.option.sort": "Сортировка предметов",
     "text.inventory_item_groups.enum.sort.default": "По умолчанию",
     "text.inventory_item_groups.enum.sort.alphabetically": "По алфавиту",
-    "text.inventory_item_groups.option.show_items_in_group": "Показать предметы группы",
-    "text.inventory_item_groups.option.show_items_in_group.tooltip": "Показывать ли предметы вместо иконки группы",
+    "text.inventory_item_groups.option.icon": "Иконка группы",
+    "text.inventory_item_groups.enum.icon.single": "Одиночная",
+    "text.inventory_item_groups.enum.icon.animated": "Анимированная",
+    "text.inventory_item_groups.enum.icon.stacked": "Стопка",
+    "text.inventory_item_groups.option.animation_interval": "Интервал смены предметов (сек.)",
 
     "group_name.inventory_item_groups.logs": "Брёвна",
     "group_name.inventory_item_groups.woods": "Древесина",

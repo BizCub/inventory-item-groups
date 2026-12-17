@@ -6,7 +6,7 @@ import io.github.bizcub.inventoryItemGroups.Group;
 import io.github.bizcub.inventoryItemGroups.IndexedItemStack;
 import io.github.bizcub.inventoryItemGroups.Main;
 import io.github.bizcub.inventoryItemGroups.config.Config;
-import io.github.bizcub.inventoryItemGroups.config.ConfigHelper;
+import io.github.bizcub.inventoryItemGroups.config.Icon;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
@@ -56,15 +56,49 @@ public abstract class SlotWidgetMixin {
     private ItemStack iig$renderItems(Slot slot, Operation<ItemStack> original) {
         ItemStack real = original.call(slot);
         int index = iig$getGroupIndex();
-        if (index < 0 || !ConfigHelper.isConfigLoaded() || !Config.get().showItemsInGroup()) {
+        if (index < 0 || Config.get().icon() != Icon.ANIMATED) {
             return real;
         }
 
         Group group = Main.findGroupByIndex(index);
-        return (group != null && Main.selectedTab.equals(group.getTab()) && group.getIconIndex() == index
-                && ItemStack.isSameItem(real, group.getIcon()))
-                ? group.getItems().get((int) (Util.getMillis() / 1500) % group.getItems().size())
-                : real;
+        if (group == null || !Main.selectedTab.equals(group.getTab()) || group.getIconIndex() != index
+                || !ItemStack.isSameItem(real, group.getIcon())) return real;
+
+        var items = group.getItemsWithIndexes();
+        long intervalMillis = Math.clamp(Math.round(Config.get().animationInterval() * 1000), 100L, 10000L);
+        return items.get(Math.floorMod(Util.getMillis() / intervalMillis, items.size())).getItemStack();
+    }
+
+    @WrapOperation(method = "extractWidgetRenderState", at = {
+            @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;item(Lnet/minecraft/world/item/ItemStack;III)V"),
+            @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;fakeItem(Lnet/minecraft/world/item/ItemStack;III)V")
+    })
+    private void iig$renderDiagonalIcons(GuiGraphicsExtractor graphics, ItemStack stack, int x, int y, int seed, Operation<Void> original) {
+        int index = Config.get().icon() == Icon.STACKED ? iig$getGroupIndex() : -1;
+        Group group = index < 0 ? null : Main.findGroupByIndex(index);
+        if (group == null || !Main.selectedTab.equals(group.getTab()) || group.getIconIndex() != index
+                || !ItemStack.isSameItem(stack, group.getIcon()) || group.getItemsWithIndexes().size() < 2) {
+            original.call(graphics, stack, x, y, seed);
+            return;
+        }
+
+        List<IndexedItemStack> items = group.getItemsWithIndexes();
+        int count = Math.min(3, items.size());
+        int size = count == 3 ? 8 : 10;
+        var pose = graphics.pose();
+        for (int i = count - 1; i >= 0; i--) {
+            int offset = i * (16 - size) / (count - 1);
+            int itemIndex = i == 0 ? 0 : i == count - 1 ? items.size() - 1 : items.size() / 2;
+            ItemStack item = items.get(itemIndex).getItemStack();
+            pose.pushMatrix();
+            try {
+                pose.translate(x + offset, y + 16 - size - offset);
+                pose.scale(size / 16.0f);
+                original.call(graphics, item, 0, 0, seed);
+            } finally {
+                pose.popMatrix();
+            }
+        }
     }
 
     @Inject(method = "extractWidgetRenderState", at = @At("HEAD"))

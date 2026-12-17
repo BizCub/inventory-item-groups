@@ -152,7 +152,8 @@ public class Main {
     }
 
     private static final List<Supplier<List<ItemGroup>>> DEFAULT_GROUPS_BY_VERSION = List.of(
-            Main::getInitialDefaultGroups
+            Main::getInitialDefaultGroups,
+            Main::getVersion2Groups
     );
 
     public static int getDefaultGroupsVersion() {
@@ -165,9 +166,17 @@ public class Main {
 
     public static List<ItemGroup> getDefaultGroupsAddedAfter(int version) {
         List<ItemGroup> defaults = new ArrayList<>();
-        for (var additions : DEFAULT_GROUPS_BY_VERSION.subList(version, getDefaultGroupsVersion())) {
+        for (var additions : DEFAULT_GROUPS_BY_VERSION.subList(version, getDefaultGroupsVersion()).reversed()) {
             defaults.addAll(additions.get());
         }
+        return defaults;
+    }
+
+    private static List<ItemGroup> getVersion2Groups() {
+        List<ItemGroup> defaults = new ArrayList<>();
+        String tabId = "minecraft:natural_blocks";
+        addGroup(defaults, tabId, "dirt", List.of("grass_block", "podzol", "mycelium", "dirt", "farmland"));
+        addGroup(defaults, tabId, "ice", List.of(":ice", "packed_ice", "blue_ice", "brittle_ice"), List.of("ice_crystal"));
         return defaults;
     }
 
@@ -215,8 +224,6 @@ public class Main {
         addGroup(defaults, tabId, "cushions", List.of("_cushion"));
 
         tabId = "minecraft:natural_blocks";
-        addGroup(defaults, tabId, "dirt", List.of("grass_block", "podzol", "mycelium", "dirt", "farmland"));
-        addGroup(defaults, tabId, "ice", List.of(":ice", "packed_ice", "blue_ice", "brittle_ice"), List.of("ice_crystal"));
         addGroup(defaults, tabId, "ores", List.of("_ore", "debris", "raw_"));
         addGroup(defaults, tabId, "mushrooms", List.of("mushroom", "fungus"));
         addGroup(defaults, tabId, "saplings", List.of("sapling", "propagule"));

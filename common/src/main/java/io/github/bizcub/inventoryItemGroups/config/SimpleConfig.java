@@ -27,8 +27,12 @@ public class SimpleConfig implements Config {
     @EnumConfig(translate = true)
     public Sort sort = Config.super.sort();
 
-    @Tooltip
-    public boolean showItemsInGroup = Config.super.showItemsInGroup();
+    @EnumConfig(translate = true)
+    public Icon icon = Config.super.icon();
+
+    @DependsOn(field = "icon", value = "ANIMATED")
+    @DecimalSlider(min = 0.1, max = 10, step = 0.1)
+    public double animationInterval = Config.super.animationInterval();
 
     @ListConfig(addToFront = true, translateElements = true)
     public List<ItemGroup> groups = Config.super.groups();
@@ -43,10 +47,11 @@ public class SimpleConfig implements Config {
         }
 
         var updatedGroups = new ArrayList<>(groups);
+        int insertIndex = 0;
         for (ItemGroup addition : Main.getDefaultGroupsAddedAfter(Math.max(groupsVersion, LEGACY_GROUPS_VERSION))) {
             if (updatedGroups.stream().noneMatch(group -> group != null
                     && addition.tabId.equals(group.tabId) && addition.groupName.equals(group.groupName))) {
-                updatedGroups.add(addition);
+                updatedGroups.add(insertIndex++, addition);
             }
         }
         groups = updatedGroups;
@@ -60,8 +65,13 @@ public class SimpleConfig implements Config {
     }
 
     @Override
-    public boolean showItemsInGroup() {
-        return this.showItemsInGroup;
+    public Icon icon() {
+        return icon;
+    }
+
+    @Override
+    public double animationInterval() {
+        return animationInterval;
     }
 
     @Override

@@ -15,8 +15,11 @@
     "text.inventory_item_groups.option.sort": "Item Sorting",
     "text.inventory_item_groups.enum.sort.default": "Default",
     "text.inventory_item_groups.enum.sort.alphabetically": "Alphabetically",
-    "text.inventory_item_groups.option.show_items_in_group": "Show items in group",
-    "text.inventory_item_groups.option.show_items_in_group.tooltip": "Whether to show items instead of the group icon",
+    "text.inventory_item_groups.option.icon": "Group Icon",
+    "text.inventory_item_groups.enum.icon.single": "Single",
+    "text.inventory_item_groups.enum.icon.animated": "Animated",
+    "text.inventory_item_groups.enum.icon.stacked": "Stacked",
+    "text.inventory_item_groups.option.animation_interval": "Item rotation interval (seconds)",
 
     "group_name.inventory_item_groups.logs": "Logs",
     "group_name.inventory_item_groups.woods": "Woods",

@@ -28,8 +28,12 @@ public interface Config {
         return Sort.DEFAULT;
     }
 
-    default boolean showItemsInGroup() {
-        return false;
+    default Icon icon() {
+        return Icon.SINGLE;
+    }
+
+    default double animationInterval() {
+        return 1.5;
     }
 
     default List<ItemGroup> groups() {
