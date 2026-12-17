@@ -2,18 +2,13 @@ name: Bug Report
 description: Report a bug
 labels: ["bug"]
 body:
-  - type: input
-    id: version
-    attributes:
-      label: Project version
-      placeholder: ex. 1.0-fabric
-    validations:
-      required: true
   - type: checkboxes
     id: confirmation
     attributes:
       label: Confirmation
       options:
+        - label: I confirm that I am using the latest available version of the project
+          required: true
         - label: I confirm that I am using all required dependencies
           required: true
   - type: textarea
