@@ -4,7 +4,7 @@ multiloader {
 
     configureLoaders {
         addDependency(
-            dependency = getSimpleConfigLibDep("3.0"),
+            dependency = getSimpleConfigLibDep(),
             isPublishDepEnabled = true
         )
 
