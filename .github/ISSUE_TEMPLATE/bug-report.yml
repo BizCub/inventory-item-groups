@@ -7,9 +7,11 @@ body:
     attributes:
       label: Confirmation
       options:
-        - label: I confirm that I am using the latest available version of the project
+        - label: I am using the latest available version of the project
           required: true
-        - label: I confirm that I am using all required dependencies
+        - label: I have read the project description and checked the expected behavior
+          required: true
+        - label: I have installed all required dependencies
           required: true
   - type: textarea
     id: description
