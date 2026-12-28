@@ -1,36 +1,44 @@
 ## Inventory Item Groups
 
-This mod adds item groups to the Creative mode menu. It's based on a feature from the Bedrock edition.
+Inventory Item Groups brings Bedrock Edition's expandable item groups to the Creative inventory in Java Edition.
+
+You can also create your own groups, including groups for items from other mods.
 
 ![preview](https://cdn.modrinth.com/data/cached_images/d7d786a50f7edea9e78131546ed9f94fd3c492fc.png)
 
 ## Usage
 
-To use the mod, simply install it in the mods folder. In Creative mode, press the plus sign to open a group and the minus sign to close it.
+Click **+** to expand a group and **−** to collapse it.
 
-The mod has a configuration option. It allows you to customize item sorting within groups and create your own custom item groups that can be used without the default ones.
+You can customize the default groups or remove them entirely and create your own. Items within each group can follow their default order or be sorted alphabetically.
 
-To add a group to a specific menu tab, find the menu tab IDs on the group settings page, copy the desired one, and enter it in the "Tab ID" field. To add items to this group, enter the item ID displayed in the tooltip (when F3+H is enabled) or part of the ID contained in the item.
+### Creating custom groups
 
-Below is an example of adding an item group to the blocks tab in the Cobllemon mod:
+1. Open the mod settings and right-click **Item groups**.
+2. Select **Add element** to create a new group.
+3. Enter a name in **Group Name**.
+4. Find the Creative tab you want under **Id of menu tabs** and copy its ID into **Tab Id**.
+5. Right-click **Contained Item Ids** and select **Add element**.
+6. Enter a full item ID or part of an ID to match multiple items.
 
-![preview](https://cdn.modrinth.com/data/cached_images/349ba2c08131813a7c635f7663e0956c346691f6.png)
+Press `F3 + H` to see item IDs in tooltips.
+
+To remove a group or an item ID, right-click its entry and select **Remove**. You can also drag entries to reorder them.
+
+For example, here's a custom group in Cobblemon's blocks tab.
+
+![preview](https://cdn.modrinth.com/data/adriDDJt/images/35346a90b21b58b112a6e7b8c13a483bba99a85e.png)
 
 <details>
 <summary>Configuration Settings</summary>
 
-![preview](https://cdn.modrinth.com/data/cached_images/8383820bb9399710222aeb837543ec3e76803874.png)
+![preview](https://cdn.modrinth.com/data/adriDDJt/images/735c8e9a4a88e66caa178d3139ea617c9485fd23.png)
 
 </details>
 
----
+### Translating group names
 
-If desired, you can remove the default groups from the Groups list in the mod settings.
-
-Another customization option is item sorting within a group. Currently, there are two modes: default and alphabetical.
-
-You can translate the created group. To do this, [create a resource pack](https://minecraft.wiki/w/Tutorial:Creating_a_resource_pack) and write a translation using the translation key from the example, then change the group name and ID to your own.
-
+To translate a custom group name, [create a resource pack](https://minecraft.wiki/w/Tutorial:Creating_a_resource_pack) and add a translation for your group. Use the example below, replacing the group ID and name with your own.
 
 <details>
 <summary>Translation example</summary>
@@ -47,9 +55,24 @@ File path: assets\minecraft\lang\en_us.json
 
 </details>
 
-## Other
+## Dependencies
 
-* Fabric API is required on Fabric so the game can load the mod's translations and display the translated group names.
+<!-- BEGIN: scl-optional -->
 
-## 🤝 Support
-<a href='https://ko-fi.com/X8X71FI3YO' target='_blank'><img height='36' style='border:0px;height:36px;' src='https://i.postimg.cc/SQ5ZLKg5/support-me-on-kofi-beige.png' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
+[Simple Config Lib](https://modrinth.com/mod/simple-config-lib) is required for the in-game configuration screen and for creating and reading configuration files.
+
+Without it, the mod uses default settings and ignores existing configuration files.
+
+<!-- END: scl-optional -->
+
+On Fabric, [Fabric API](https://modrinth.com/mod/fabric-api) is required to display translated group names.
+
+<!-- BEGIN: support -->
+
+## Support
+
+If you enjoy my projects, consider supporting their development!
+
+[![Support me on Ko-fi](https://i.postimg.cc/SQ5ZLKg5/support-me-on-kofi-beige.png)](https://ko-fi.com/X8X71FI3YO)
+
+<!-- END: support -->
