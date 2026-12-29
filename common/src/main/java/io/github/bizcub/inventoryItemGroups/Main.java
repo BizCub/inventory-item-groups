@@ -1,12 +1,9 @@
 package io.github.bizcub.inventoryItemGroups;
 
 import io.github.bizcub.inventoryItemGroups.config.*;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
-import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.*;
@@ -33,29 +30,6 @@ public class Main {
     public static String getTabId(CreativeModeTab tab) {
         Identifier key = BuiltInRegistries.CREATIVE_MODE_TAB.getKey(tab);
         return key != null ? key.toString() : tab.getDisplayName().getString();
-    }
-
-    public static List<Component> getTabIds() {
-        List<Component> list = new ArrayList<>();
-
-        for (CreativeModeTab creativeModeTab : CreativeModeTabs.allTabs()) {
-            String tabId = Main.getTabId(creativeModeTab);
-            if (!tabId.equals("minecraft:hotbar") && !tabId.equals("minecraft:search") && !tabId.equals("minecraft:op_blocks") && !tabId.equals("minecraft:inventory")) {
-                list.add(
-                        Component.translatable(
-                                        "text.inventory_item_groups.option.id_of_menu_tabs.element",
-                                        Component.literal(creativeModeTab.getDisplayName().getString()),
-                                        Component.literal(tabId).withStyle(style -> style
-                                                .withHoverEvent(new HoverEvent.ShowText(Component.translatable("chat.copy")))
-                                                .withClickEvent(new ClickEvent.CopyToClipboard(tabId))
-                                                .withColor(ChatFormatting.WHITE))
-                                )
-                                .withStyle(ChatFormatting.GRAY)
-                );
-            }
-        }
-
-        return list;
     }
 
     public static int calculateIndex(List<Slot> slots, int slotIndex) {
@@ -123,12 +97,13 @@ public class Main {
     private static void addItems(String groupName, List<String> containedItems, List<String> nonContainedItems, List<String> equivalentItems) {
         RawGroup rawGroup = new RawGroup();
         rawGroup.name = groupName;
+        ItemFilter included = ItemFilter.parse(containedItems);
+        ItemFilter excluded = ItemFilter.parse(nonContainedItems);
 
         for (ItemStack itemStack : selectedTab.getDisplayItems()) {
             String itemName = itemStack.getItem().toString();
 
-            boolean contained = containedItems.stream().anyMatch(itemName::contains)
-                    && nonContainedItems.stream().noneMatch(itemName::contains);
+            boolean contained = included.matches(itemStack, itemName) && !excluded.matches(itemStack, itemName);
 
             if (contained || equivalentItems.contains(itemName))
                 rawGroup.items.add(itemStack);
@@ -143,7 +118,7 @@ public class Main {
 
         String selectedTabId = getTabId(selectedTab);
         for (ItemGroup group : Config.get().groups()) {
-            if (selectedTabId.equals(group.tabId))
+            if (group.hasTab(selectedTabId))
                 addItems(group.groupName, group.containedItems, group.nonContainedItems, group.equivalentItems);
         }
 
@@ -317,7 +292,7 @@ public class Main {
 
     private static void addGroup(List<ItemGroup> list, String tabId, String groupName, List<String> containedItems, List<String> nonContainedItems) {
         ItemGroup group = new ItemGroup();
-        group.tabId = tabId;
+        group.tabIds.add(tabId);
         group.groupName = groupName;
         group.containedItems = new ArrayList<>(containedItems);
         group.nonContainedItems = new ArrayList<>(nonContainedItems);

@@ -14,14 +14,22 @@ You can customize the default groups or remove them entirely and create your own
 
 ### Creating custom groups
 
-1. Open the mod settings and right-click **Item groups**.
-2. Select **Add element** to create a new group.
-3. Enter a name in **Group Name**.
-4. Find the Creative tab you want under **Id of menu tabs** and copy its ID into **Tab Id**.
-5. Right-click **Contained Item Ids** and select **Add element**.
-6. Enter a full item ID or part of an ID to match multiple items.
+1. Right-click **Item groups** in the mod settings and select **Add element**.
+2. Expand the group and fill in **Group Name**. The name stays visible when you collapse the group.
+3. Right-click **Tab IDs** and select **Add element**. Search for a Creative tab by name or ID, or enter its ID manually. Add a separate entry for each tab you want to use.
+4. Choose which items to group using the lists below. To add a rule, right-click the list and select **Add element**.
 
-Press `F3 + H` to see item IDs in tooltips.
+Each tab groups only the items it already contains. The group appears in a tab when at least three items match.
+
+| Setting | What to enter |
+| --- | --- |
+| **Include Items** | Enter an item tag or part of an item ID. Items that match any entry qualify. |
+| **Exclude Items** | Use tags or partial IDs to filter out items matched by **Include Items**. |
+| **Equivalent Item Ids** | Search by name or ID to pick individual items. These items stay in the group even if an exclusion matches them. |
+
+For example, to group swords and axes in **Combat**, add `#minecraft:swords` and `_axe` as separate entries under **Include Items**. Add `wooden_` under **Exclude Items** to leave wooden weapons out.
+
+You can preview items from the main menu. To see tab icons, open the settings while in a world. Press `F3 + H` to see item IDs in tooltips.
 
 To remove a group or an item ID, right-click its entry and select **Remove**. You can also drag entries to reorder them.
 

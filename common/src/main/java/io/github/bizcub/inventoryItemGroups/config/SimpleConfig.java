@@ -4,7 +4,6 @@ import io.github.bizcub.inventoryItemGroups.Main;
 import io.github.bizcub.simpleConfigLib.autoconfig.ConfigHolder;
 import io.github.bizcub.simpleConfigLib.autoconfig.ConfigSide;
 import io.github.bizcub.simpleConfigLib.autoconfig.annotation.*;
-import net.minecraft.network.chat.Component;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -34,23 +33,26 @@ public class SimpleConfig implements Config {
     @DecimalSlider(min = 0.1, max = 10, step = 0.1)
     public double animationInterval = Config.super.animationInterval();
 
-    @ListConfig(addToFront = true, translateElements = true)
+    @ListConfig(addToFront = true, translateElements = true, expandElements = false,
+            elementNameField = "groupName", elementNamePrefix = "group_name." + Main.MOD_ID + ".")
     public List<ItemGroup> groups = Config.super.groups();
 
-    @ListConfig(editable = false)
-    public List<Component> idOfMenuTabs = Main.getTabIds();
-
     private boolean migrateGroups() {
+        boolean tabsMigrated = false;
+        for (ItemGroup group : groups) {
+            if (group != null) tabsMigrated |= group.migrateTabs();
+        }
+
         int currentVersion = Main.getDefaultGroupsVersion();
         if (groupsVersion >= currentVersion) {
-            return false;
+            return tabsMigrated;
         }
 
         var updatedGroups = new ArrayList<>(groups);
         int insertIndex = 0;
         for (ItemGroup addition : Main.getDefaultGroupsAddedAfter(Math.max(groupsVersion, LEGACY_GROUPS_VERSION))) {
             if (updatedGroups.stream().noneMatch(group -> group != null
-                    && addition.tabId.equals(group.tabId) && addition.groupName.equals(group.groupName))) {
+                    && group.hasTab(addition.tabIds.getFirst()) && addition.groupName.equals(group.groupName))) {
                 updatedGroups.add(insertIndex++, addition);
             }
         }
