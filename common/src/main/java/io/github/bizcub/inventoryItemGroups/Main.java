@@ -149,153 +149,151 @@ public class Main {
 
     private static List<ItemGroup> getVersion2Groups() {
         List<ItemGroup> defaults = new ArrayList<>();
-        String tabId = "minecraft:natural_blocks";
-        addGroup(defaults, tabId, "dirt", List.of("grass_block", "podzol", "mycelium", "dirt", "farmland"));
-        addGroup(defaults, tabId, "ice", List.of(":ice", "packed_ice", "blue_ice", "brittle_ice"), List.of("ice_crystal"));
+        List<String> tabs = List.of("minecraft:natural_blocks");
+        addGroup(defaults, tabs, "dirt", List.of("#minecraft:dirt", "#minecraft:grass_blocks"), Items.DIRT_PATH, Items.FARMLAND);
+        addGroup(defaults, tabs, "ice", Items.ICE, Items.PACKED_ICE, Items.BLUE_ICE, Items.BRITTLE_ICE);
         return defaults;
     }
 
     private static List<ItemGroup> getInitialDefaultGroups() {
         List<ItemGroup> defaults = new ArrayList<>();
 
-        String tabId = "minecraft:building_blocks";
-        addGroup(defaults, tabId, "logs", List.of("log", "stem", "bamboo_block"), List.of("stripped"));
-        addGroup(defaults, tabId, "woods", List.of("wood", "hyphae"), List.of("stripped"));
-        addGroup(defaults, tabId, "stripped_logs", List.of("log", "stem", "bamboo_block"));
-        addGroup(defaults, tabId, "stripped_woods", List.of("wood", "hyphae"));
-        addGroup(defaults, tabId, "stairs", List.of("stair"));
-        addGroup(defaults, tabId, "slabs", List.of("slab"));
-        addGroup(defaults, tabId, "planks", List.of("planks", "mosaic"));
-        addGroup(defaults, tabId, "fence_gates", List.of("fence_gate"));
-        addGroup(defaults, tabId, "fences", List.of("fence"));
-        addGroup(defaults, tabId, "trapdoors", List.of("trapdoor"));
-        addGroup(defaults, tabId, "doors", List.of("door"));
-        addGroup(defaults, tabId, "pressure_plates", List.of("pressure_plate"));
-        addGroup(defaults, tabId, "buttons", List.of("button"));
-        addGroup(defaults, tabId, "bars", List.of("bar"), List.of("cinnabar"));
-        addGroup(defaults, tabId, "chains", List.of("chain"));
-        addGroup(defaults, tabId, "copper", List.of("copper"));
-        addGroup(defaults, tabId, "walls", List.of("wall"));
-        addGroup(defaults, tabId, "decorative_stone", List.of("bricks", "chiseled", "tiles", "polished"));
-        addGroup(defaults, tabId, "sandstone", List.of("sandstone"));
+        List<String> tabs = List.of("minecraft:building_blocks");
+        addGroup(defaults, List.of("minecraft:building_blocks", "minecraft:natural_blocks"), "logs", List.of("#minecraft:logs", "#minecraft:bamboo_blocks", "_log", "_stem"), List.of("stripped", "_wood", "hyphae", "mushroom_stem"));
+        addGroup(defaults, tabs, "woods", List.of("wood", "hyphae"), List.of("stripped"));
+        addGroup(defaults, tabs, "stripped_logs", List.of("log", "stem", "bamboo_block"));
+        addGroup(defaults, tabs, "stripped_woods", List.of("wood", "hyphae"));
+        addGroup(defaults, tabs, "stairs", List.of("#minecraft:stairs"));
+        addGroup(defaults, tabs, "slabs", List.of("#minecraft:slabs"));
+        addGroup(defaults, tabs, "planks", List.of("#minecraft:planks"), Items.BAMBOO_MOSAIC);
+        addGroup(defaults, tabs, "fence_gates", List.of("#minecraft:fence_gates"));
+        addGroup(defaults, tabs, "fences", List.of("#minecraft:fences"));
+        addGroup(defaults, tabs, "trapdoors", List.of("#minecraft:trapdoors"));
+        addGroup(defaults, tabs, "doors", List.of("#minecraft:doors"));
+        addGroup(defaults, List.of("minecraft:building_blocks", "minecraft:redstone_blocks"), "pressure_plates", List.of("#minecraft:wooden_pressure_plates", "pressure_plate"));
+        addGroup(defaults, tabs, "buttons", List.of("#minecraft:buttons"));
+        addGroup(defaults, tabs, "bars", List.of("#minecraft:bars"));
+        addGroup(defaults, List.of("minecraft:building_blocks", "minecraft:functional_blocks"), "chains", List.of("#minecraft:chains"));
+        addGroup(defaults, tabs, "copper", List.of("copper"));
+        addGroup(defaults, tabs, "walls", List.of("#minecraft:walls"));
+        addGroup(defaults, tabs, "decorative_stone", List.of("bricks", "chiseled", "tiles", "polished"));
+        addGroup(defaults, tabs, "sandstone", List.of("sandstone"));
 
-        tabId = "minecraft:colored_blocks";
-        addGroup(defaults, tabId, "wool_stairs", List.of("wool_stairs"));
-        addGroup(defaults, tabId, "wool_slabs", List.of("wool_slab"));
-        addGroup(defaults, tabId, "wool", List.of("wool"));
-        addGroup(defaults, tabId, "carpets", List.of("carpet"));
-        addGroup(defaults, tabId, "glazed_terracotta", List.of("glazed_terracotta"));
-        addGroup(defaults, tabId, "terracotta", List.of("terracotta"));
-        addGroup(defaults, tabId, "concrete_powder", List.of("concrete_powder"));
-        addGroup(defaults, tabId, "concrete_stairs", List.of("concrete_stairs"));
-        addGroup(defaults, tabId, "concrete_slabs", List.of("concrete_slab"));
-        addGroup(defaults, tabId, "concrete", List.of("concrete"));
-        addGroup(defaults, tabId, "glass_panes", List.of("glass_pane"));
-        addGroup(defaults, tabId, "glass", List.of("glass"));
-        addGroup(defaults, tabId, "shulker_boxes", List.of("shulker_box"));
-        addGroup(defaults, tabId, "candles", List.of("candle"));
-        addGroup(defaults, tabId, "banners", List.of("banner"));
-        addGroup(defaults, tabId, "beds", List.of("bed"));
-        addGroup(defaults, tabId, "cushions", List.of("_cushion"));
+        tabs = List.of("minecraft:colored_blocks");
+        addGroup(defaults, tabs, "wool_stairs", List.of("#minecraft:wool_stairs"));
+        addGroup(defaults, tabs, "wool_slabs", List.of("#minecraft:wool_slabs"));
+        addGroup(defaults, tabs, "wool", List.of("#minecraft:wool"));
+        addGroup(defaults, tabs, "carpets", List.of("#minecraft:wool_carpets"));
+        addGroup(defaults, tabs, "glazed_terracotta", List.of("#minecraft:glazed_terracotta"));
+        addGroup(defaults, tabs, "terracotta", List.of("#minecraft:terracotta"));
+        addGroup(defaults, tabs, "concrete_powder", List.of("#minecraft:concrete_powders"));
+        addGroup(defaults, tabs, "concrete_stairs", List.of("#minecraft:concrete_stairs"));
+        addGroup(defaults, tabs, "concrete_slabs", List.of("#minecraft:concrete_slabs"));
+        addGroup(defaults, tabs, "concrete", List.of("#minecraft:concrete"));
+        addGroup(defaults, tabs, "glass_panes", List.of("glass_pane"));
+        addGroup(defaults, tabs, "glass", List.of("glass"));
+        addGroup(defaults, tabs, "cushions", List.of("#minecraft:cushions"));
 
-        tabId = "minecraft:natural_blocks";
-        addGroup(defaults, tabId, "ores", List.of("_ore", "debris", "raw_"));
-        addGroup(defaults, tabId, "mushrooms", List.of("mushroom", "fungus"));
-        addGroup(defaults, tabId, "saplings", List.of("sapling", "propagule"));
-        addGroup(defaults, tabId, "ground_cover", List.of("fern", "_grass", "bush", "_sprouts", "hanging_moss", "_vines", "shrub"), List.of("_bush"));
-        addGroup(defaults, tabId, "seeds", List.of("seeds", "_pod"));
-        addGroup(defaults, tabId, "flowers", List.of("dandelion", "poppy", "orchid", "allium", "tulip", "daisy", "cornflower", "torchflower", "azure_bluet", "valley", "cactus_flower", "eyeblossom", "rose", "petals", "wildflower", "crimson_roots", "warped_roots", "sunflower", "peony", "lilac", "pitcher_plant"));
-        addGroup(defaults, tabId, "leaves", List.of("leaves"));
-        addGroup(defaults, tabId, "coral_blocks", List.of("coral_block"));
-        addGroup(defaults, tabId, "coral_decorations", List.of("coral"));
-        addGroup(defaults, tabId, "stone", List.of(":stone", "diorite", "andesite", "granite", "tuff", "basalt", "blackstone", "deepslate"));
-        addGroup(defaults, tabId, "logs", List.of("log", "stem"));
+        List<String> coloredAndFunctional = List.of("minecraft:colored_blocks", "minecraft:functional_blocks");
+        addGroup(defaults, coloredAndFunctional, "shulker_boxes", List.of("#minecraft:shulker_boxes"));
+        addGroup(defaults, coloredAndFunctional, "candles", List.of("#minecraft:candles"));
+        addGroup(defaults, coloredAndFunctional, "banners", List.of("#minecraft:banners"));
+        addGroup(defaults, coloredAndFunctional, "beds", List.of("#minecraft:beds"), Items.STRAW_BED);
 
-        tabId = "minecraft:functional_blocks";
-        addGroup(defaults, tabId, "lanterns", List.of("lantern"), List.of("sea"));
-        addGroup(defaults, tabId, "chains", List.of("chain"));
-        addGroup(defaults, tabId, "bulbs", List.of("bulb"));
-        addGroup(defaults, tabId, "anvils", List.of("anvil"));
-        addGroup(defaults, tabId, "lightning_rods", List.of("lightning_rod"));
-        addGroup(defaults, tabId, "shelves", List.of("_shelf"));
-        addGroup(defaults, tabId, "hanging_signs", List.of("hanging_sign"));
-        addGroup(defaults, tabId, "signs", List.of("sign"));
-        addGroup(defaults, tabId, "chests", List.of("chest"));
-        addGroup(defaults, tabId, "shulker_boxes", List.of("shulker_box"));
-        addGroup(defaults, tabId, "beds", List.of("_bed"));
-        addGroup(defaults, tabId, "candles", List.of("candle"));
-        addGroup(defaults, tabId, "banners", List.of("banner"));
-        addGroup(defaults, tabId, "skulls", List.of("head", "skull"));
-        addGroup(defaults, tabId, "golem_statues", List.of("golem_statue"));
-        addGroup(defaults, tabId, "infested_stone", List.of("infested"));
-        addGroup(defaults, tabId, "paintings", List.of("painting"));
+        tabs = List.of("minecraft:natural_blocks");
+        addGroup(defaults, tabs, "ores", List.of("#minecraft:ores", "raw_"), Items.ANCIENT_DEBRIS);
+        addGroup(defaults, tabs, "mushrooms", List.of("#minecraft:mushrooms", "mushroom", "fungus"));
+        addGroup(defaults, tabs, "saplings", List.of("#minecraft:saplings"), List.of("azalea"));
+        addGroup(defaults, tabs, "ground_cover", List.of("fern", "_grass", "bush", "_sprouts", "hanging_moss", "_vines", "shrub"), List.of("_bush"));
+        addGroup(defaults, tabs, "seeds", List.of("seeds", "_pod"));
+        addGroup(defaults, tabs, "flowers", List.of("#minecraft:flowers"), List.of("#minecraft:leaves", "#minecraft:saplings", "chorus_flower", "spore_blossom"), Items.CRIMSON_ROOTS, Items.WARPED_ROOTS);
+        addGroup(defaults, tabs, "leaves", List.of("#minecraft:leaves"));
+        addGroup(defaults, tabs, "coral_blocks", List.of("coral_block"));
+        addGroup(defaults, tabs, "coral_decorations", List.of("coral"));
+        addGroup(defaults, tabs, "stone", List.of("diorite", "andesite", "granite", "tuff", "basalt", "blackstone", "deepslate"), Items.STONE);
 
-        tabId = "minecraft:redstone_blocks";
-        addGroup(defaults, tabId, "bulbs", List.of("bulb"));
-        addGroup(defaults, tabId, "pressure_plates", List.of("pressure_plate"));
-        addGroup(defaults, tabId, "transport", List.of("minecart", "boat", "_raft"));
-        addGroup(defaults, tabId, "chests", List.of("chest"));
-        addGroup(defaults, tabId, "rails", List.of("rail"));
+        tabs = List.of("minecraft:functional_blocks");
+        addGroup(defaults, tabs, "lanterns", List.of("#minecraft:lanterns"));
+        addGroup(defaults, List.of("minecraft:functional_blocks", "minecraft:redstone_blocks"), "bulbs", List.of("bulb"));
+        addGroup(defaults, tabs, "anvils", List.of("#minecraft:anvil"));
+        addGroup(defaults, tabs, "lightning_rods", List.of("#minecraft:lightning_rods"));
+        addGroup(defaults, tabs, "shelves", List.of("#minecraft:wooden_shelves"));
+        addGroup(defaults, tabs, "hanging_signs", List.of("#minecraft:hanging_signs"));
+        addGroup(defaults, tabs, "signs", List.of("#minecraft:signs"));
+        addGroup(defaults, tabs, "skulls", List.of("#minecraft:skulls"));
+        addGroup(defaults, tabs, "golem_statues", List.of("#minecraft:copper_golem_statues"));
+        addGroup(defaults, tabs, "infested_stone", List.of("infested"));
+        addGroup(defaults, tabs, "paintings", Items.PAINTING);
 
-        tabId = "minecraft:tools_and_utilities";
-        addGroup(defaults, tabId, "shovels", List.of("shovel"));
-        addGroup(defaults, tabId, "pickaxes", List.of("pickaxe"));
-        addGroup(defaults, tabId, "axes", List.of("axe"));
-        addGroup(defaults, tabId, "hoes", List.of("hoe"));
-        addGroup(defaults, tabId, "bundles", List.of("bundle"));
-        addGroup(defaults, tabId, "firework_rockets", List.of("firework_rocket"));
-        addGroup(defaults, tabId, "harnesses", List.of("harness"));
-        addGroup(defaults, tabId, "chest_boats", List.of("chest_boat", "chest_raft"));
-        addGroup(defaults, tabId, "boats", List.of("boat", "_raft"));
-        addGroup(defaults, tabId, "rails", List.of("rail"));
-        addGroup(defaults, tabId, "minecarts", List.of("minecart"));
-        addGroup(defaults, tabId, "discs", List.of("disc"));
-        addGroup(defaults, tabId, "goat_horns", List.of("goat_horn"));
-        addGroup(defaults, tabId, "creature_buckets", List.of("cod_bucket", "salmon_bucket", "tropical_fish_bucket", "pufferfish_bucket", "axolotl_bucket", "tadpole_bucket", "sulfur_cube_bucket"));
+        tabs = List.of("minecraft:redstone_blocks");
+        addGroup(defaults, tabs, "transport", List.of("minecart", "#minecraft:boats"));
+        addGroup(defaults, List.of("minecraft:functional_blocks", "minecraft:redstone_blocks"), "chests", List.of("chest"));
+        addGroup(defaults, List.of("minecraft:redstone_blocks", "minecraft:tools_and_utilities"), "rails", List.of("#minecraft:rails"));
 
-        tabId = "minecraft:combat";
-        addGroup(defaults, tabId, "swords", List.of("sword"));
-        addGroup(defaults, tabId, "spears", List.of("spear"));
-        addGroup(defaults, tabId, "axes", List.of("axe"));
-        addGroup(defaults, tabId, "helmets", List.of("helmet"));
-        addGroup(defaults, tabId, "chestplates", List.of("chestplate"));
-        addGroup(defaults, tabId, "leggings", List.of("leggings"));
-        addGroup(defaults, tabId, "boots", List.of("boots"));
-        addGroup(defaults, tabId, "horse_armor", List.of("horse_armor"));
-        addGroup(defaults, tabId, "nautilus_armor", List.of("nautilus_armor"));
-        addGroup(defaults, tabId, "eggs", List.of("egg"));
-        addGroup(defaults, tabId, "tipped_arrows", List.of("tipped_arrow"));
-        addGroup(defaults, tabId, "firework_rockets", List.of("firework_rocket"));
+        tabs = List.of("minecraft:tools_and_utilities");
+        addGroup(defaults, tabs, "shovels", List.of("#minecraft:shovels"));
+        addGroup(defaults, tabs, "pickaxes", List.of("#minecraft:pickaxes"));
+        addGroup(defaults, tabs, "hoes", List.of("#minecraft:hoes"));
+        addGroup(defaults, tabs, "bundles", List.of("#minecraft:bundles"));
+        addGroup(defaults, tabs, "harnesses", List.of("#minecraft:harnesses"));
+        addGroup(defaults, tabs, "chest_boats", List.of("#minecraft:chest_boats"));
+        addGroup(defaults, tabs, "boats", List.of("#minecraft:boats"), List.of("#minecraft:chest_boats"));
+        addGroup(defaults, tabs, "minecarts", List.of("minecart"));
+        addGroup(defaults, tabs, "discs", List.of("disc"));
+        addGroup(defaults, tabs, "goat_horns", Items.GOAT_HORN);
+        addGroup(defaults, tabs, "creature_buckets", Items.COD_BUCKET, Items.SALMON_BUCKET, Items.TROPICAL_FISH_BUCKET, Items.PUFFERFISH_BUCKET, Items.AXOLOTL_BUCKET, Items.TADPOLE_BUCKET, Items.SULFUR_CUBE_BUCKET);
 
-        tabId = "minecraft:food_and_drinks";
-        addGroup(defaults, tabId, "suspicious_stews", List.of("suspicious_stew"));
-        addGroup(defaults, tabId, "ominous_bottles", List.of("ominous_bottle"));
-        addGroup(defaults, tabId, "splash_potions", List.of("splash_potion"));
-        addGroup(defaults, tabId, "lingering_potions", List.of("lingering_potion"));
-        addGroup(defaults, tabId, "potions", List.of("potion"));
-        addGroup(defaults, tabId, "cooked_food", List.of("cooked"));
-        addGroup(defaults, tabId, "raw_food", List.of("beef", "porkchop", "mutton", "chicken", "rabbit", ":cod", "salmon"), List.of("rabbit_"));
+        List<String> toolsAndCombat = List.of("minecraft:tools_and_utilities", "minecraft:combat");
+        addGroup(defaults, toolsAndCombat, "axes", List.of("#minecraft:axes"));
+        addGroup(defaults, toolsAndCombat, "firework_rockets", Items.FIREWORK_ROCKET);
 
-        tabId = "minecraft:ingredients";
-        addGroup(defaults, tabId, "dyes", List.of("dye"));
-        addGroup(defaults, tabId, "banner_patterns", List.of("banner_pattern"));
-        addGroup(defaults, tabId, "pottery_sherds", List.of("pottery_sherd"));
-        addGroup(defaults, tabId, "smithing_templates", List.of("smithing_template"));
-        addGroup(defaults, tabId, "enchanted_books", List.of("enchanted_book"));
+        tabs = List.of("minecraft:combat");
+        addGroup(defaults, tabs, "swords", List.of("#minecraft:swords"));
+        addGroup(defaults, tabs, "spears", List.of("#minecraft:spears"));
+        addGroup(defaults, tabs, "helmets", List.of("#minecraft:head_armor"));
+        addGroup(defaults, tabs, "chestplates", List.of("#minecraft:chest_armor"));
+        addGroup(defaults, tabs, "leggings", List.of("#minecraft:leg_armor"));
+        addGroup(defaults, tabs, "boots", List.of("#minecraft:foot_armor"));
+        addGroup(defaults, tabs, "horse_armor", List.of("horse_armor"));
+        addGroup(defaults, tabs, "nautilus_armor", List.of("nautilus_armor"));
+        addGroup(defaults, tabs, "eggs", List.of("#minecraft:eggs"));
+        addGroup(defaults, tabs, "tipped_arrows", Items.TIPPED_ARROW);
+
+        tabs = List.of("minecraft:food_and_drinks");
+        addGroup(defaults, tabs, "suspicious_stews", Items.SUSPICIOUS_STEW);
+        addGroup(defaults, tabs, "ominous_bottles", Items.OMINOUS_BOTTLE);
+        addGroup(defaults, tabs, "splash_potions", Items.SPLASH_POTION);
+        addGroup(defaults, tabs, "lingering_potions", Items.LINGERING_POTION);
+        addGroup(defaults, tabs, "potions", Items.POTION);
+        addGroup(defaults, tabs, "cooked_food", List.of("cooked"));
+        addGroup(defaults, tabs, "raw_food", Items.BEEF, Items.PORKCHOP, Items.MUTTON, Items.CHICKEN, Items.RABBIT, Items.COD, Items.SALMON);
+
+        tabs = List.of("minecraft:ingredients");
+        addGroup(defaults, tabs, "dyes", List.of("#minecraft:dyes"));
+        addGroup(defaults, tabs, "banner_patterns", List.of("#minecraft:loom_patterns"));
+        addGroup(defaults, tabs, "pottery_sherds", List.of("#minecraft:decorated_pot_sherds"));
+        addGroup(defaults, tabs, "smithing_templates", List.of("smithing_template"));
+        addGroup(defaults, tabs, "enchanted_books", Items.ENCHANTED_BOOK);
 
         return defaults;
     }
 
-    private static void addGroup(List<ItemGroup> list, String tabId, String groupName, List<String> containedItems) {
-        addGroup(list, tabId, groupName, containedItems, List.of());
+    private static void addGroup(List<ItemGroup> list, List<String> tabs, String groupName, Item... equivalentItems) {
+        addGroup(list, tabs, groupName, List.of(), List.of(), equivalentItems);
     }
 
-    private static void addGroup(List<ItemGroup> list, String tabId, String groupName, List<String> containedItems, List<String> nonContainedItems) {
+    private static void addGroup(List<ItemGroup> list, List<String> tabs, String groupName, List<String> containedItems, Item... equivalentItems) {
+        addGroup(list, tabs, groupName, containedItems, List.of(), equivalentItems);
+    }
+
+    private static void addGroup(List<ItemGroup> list, List<String> tabs, String groupName, List<String> containedItems, List<String> nonContainedItems, Item... equivalentItems) {
         ItemGroup group = new ItemGroup();
-        group.tabIds.add(tabId);
+        group.tabIds.addAll(tabs);
         group.groupName = groupName;
-        group.containedItems = new ArrayList<>(containedItems);
-        group.nonContainedItems = new ArrayList<>(nonContainedItems);
+        for (Item item : equivalentItems)
+            group.equivalentItems.add(item.toString());
+        group.containedItems.addAll(containedItems);
+        group.nonContainedItems.addAll(nonContainedItems);
         list.add(group);
     }
 

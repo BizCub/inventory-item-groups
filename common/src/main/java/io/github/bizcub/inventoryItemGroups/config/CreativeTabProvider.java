@@ -41,7 +41,9 @@ public final class CreativeTabProvider implements StringSelectorProvider {
     }
 
     private static SelectorIcon icon(CreativeModeTab tab, String id) {
-        if (Minecraft.getInstance().level == null) return null;
+        if (Minecraft.getInstance().level == null) {
+            return (graphics, x, y) -> graphics.text(Minecraft.getInstance().font, "?", x + 5, y + 4, 0xFFAAAAAA);
+        }
         try {
             return SelectorIcon.item(tab.getIconItem());
         } catch (RuntimeException e) {
