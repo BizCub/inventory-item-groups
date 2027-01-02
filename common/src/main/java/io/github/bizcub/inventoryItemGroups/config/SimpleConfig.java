@@ -31,9 +31,12 @@ public class SimpleConfig implements Config {
     @EnumConfig(translate = true)
     public Icon icon = Config.super.icon();
 
-    @DependsOn(field = "icon", value = "ANIMATED")
+    @DependsOn(field = "icon", value = "ANIMATED", hide = true)
     @DecimalSlider(min = 0.1, max = 10, step = 0.1)
     public double animationInterval = Config.super.animationInterval();
+
+    @EnumConfig(translate = true)
+    public RememberGroups rememberGroups = Config.super.rememberGroups();
 
     @ListConfig(addToFront = true, translateElements = true, expandElements = false,
             elementNameField = "groupName", elementNamePrefix = "group_name." + Main.MOD_ID + ".")
@@ -81,6 +84,11 @@ public class SimpleConfig implements Config {
     @Override
     public double animationInterval() {
         return animationInterval;
+    }
+
+    @Override
+    public RememberGroups rememberGroups() {
+        return rememberGroups;
     }
 
     @Override

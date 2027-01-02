@@ -25,6 +25,10 @@
     "text.inventory_item_groups.enum.icon.animated": "Animated",
     "text.inventory_item_groups.enum.icon.stacked": "Stacked",
     "text.inventory_item_groups.option.animation_interval": "Item rotation interval (seconds)",
+    "text.inventory_item_groups.option.remember_groups": "Remember open groups",
+    "text.inventory_item_groups.enum.remember_groups.never": "Never",
+    "text.inventory_item_groups.enum.remember_groups.screen": "Until inventory closes",
+    "text.inventory_item_groups.enum.remember_groups.session": "Until disconnect",
 
     "group_name.inventory_item_groups.logs": "Logs",
     "group_name.inventory_item_groups.woods": "Woods",

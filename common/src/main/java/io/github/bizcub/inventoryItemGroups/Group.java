@@ -1,6 +1,7 @@
 package io.github.bizcub.inventoryItemGroups;
 
 import io.github.bizcub.inventoryItemGroups.config.Config;
+import io.github.bizcub.inventoryItemGroups.config.RememberGroups;
 import io.github.bizcub.inventoryItemGroups.config.Sort;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -8,19 +9,28 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 public class Group {
+    private record Key(String tabId, String name, int occurrence) {}
+
+    private static final Set<Key> expanded = new HashSet<>();
+    private static RememberGroups mode = RememberGroups.NEVER;
+    private final Key key;
     private boolean visibility;
     private final CreativeModeTab tab;
     private IndexedItemStack icon;
     private final Component name;
     private final ArrayList<IndexedItemStack> itemStacks = new ArrayList<>();
 
-    public Group(Component name, CreativeModeTab tab, ArrayList<ItemStack> itemStacks) {
-        this.name = name;
+    public Group(RawGroup raw, CreativeModeTab tab, String tabId, int occurrence) {
+        this.name = Main.getGroupTranslate(raw);
         this.tab = tab;
-        this.visibility = false;
+        this.key = new Key(tabId, raw.name, occurrence);
+        this.visibility = expanded.contains(key);
+        ArrayList<ItemStack> itemStacks = raw.items;
         removeDuplicates(itemStacks);
         sort(itemStacks);
 
@@ -76,6 +86,20 @@ public class Group {
 
     public void setVisibility(boolean visibility) {
         this.visibility = visibility;
+        if (visibility && mode != RememberGroups.NEVER) expanded.add(key);
+        else expanded.remove(key);
+    }
+
+    static void updateMode() {
+        RememberGroups current = Config.get().rememberGroups();
+        if (mode != current) {
+            forgetExpanded();
+            mode = current;
+        }
+    }
+
+    public static void forgetExpanded() {
+        expanded.clear();
     }
 
     public ItemStack getIcon() {

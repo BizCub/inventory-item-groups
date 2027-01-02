@@ -36,6 +36,10 @@ public interface Config {
         return 1.5;
     }
 
+    default RememberGroups rememberGroups() {
+        return RememberGroups.NEVER;
+    }
+
     default List<ItemGroup> groups() {
         return GroupResources.defaultsAfter(0);
     }

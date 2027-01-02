@@ -4,6 +4,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import io.github.bizcub.inventoryItemGroups.Group;
 import io.github.bizcub.inventoryItemGroups.Main;
+import io.github.bizcub.inventoryItemGroups.config.Config;
+import io.github.bizcub.inventoryItemGroups.config.RememberGroups;
 import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.inventory.ContainerInput;
@@ -39,6 +41,11 @@ public class CreativeModeInventoryScreenMixin {
         }
 
         newStack.removeAll(removeItems);
+        for (Group group : groupsOnSelectedTab) {
+            if (!group.isVisibility()) continue;
+            int icon = newStack.indexOf(group.getIcon());
+            if (icon >= 0) newStack.addAll(icon + 1, group.getItems());
+        }
 
         Main.tempItemStacks = newStack;
         Main.setIndexes();
@@ -62,6 +69,13 @@ public class CreativeModeInventoryScreenMixin {
 
     @Inject(method = "showTab", at = @At("HEAD"))
     private void iig$updateSelectedTab(CreativeModeTab tab, CallbackInfo ci) {
+        Main.pendingGroup = null;
         Main.selectedTab = tab;
+    }
+
+    @Inject(method = "removed", at = @At("HEAD"))
+    private void iig$closeInventory(CallbackInfo ci) {
+        Main.pendingGroup = null;
+        if (Config.get().rememberGroups() != RememberGroups.SESSION) Group.forgetExpanded();
     }
 }

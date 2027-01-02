@@ -9,6 +9,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.*;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class Main {
@@ -125,7 +126,11 @@ public class Main {
         addGroups(Config.get().groups(), selectedTabId);
         addGroups(GroupResources.additionalGroups(), selectedTabId);
 
-        rawDefaultGroups.forEach(rawGroup -> groups.add(new Group(getGroupTranslate(rawGroup), selectedTab, rawGroup.items)));
+        Group.updateMode();
+        var occurrences = new HashMap<String, Integer>();
+        for (RawGroup raw : rawDefaultGroups) {
+            groups.add(new Group(raw, selectedTab, selectedTabId, occurrences.merge(raw.name, 1, Integer::sum)));
+        }
         groups.removeIf(group -> group.getItems().size() < 3);
     }
 

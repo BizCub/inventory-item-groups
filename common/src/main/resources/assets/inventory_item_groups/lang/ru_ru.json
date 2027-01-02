@@ -25,6 +25,10 @@
     "text.inventory_item_groups.enum.icon.animated": "Анимированная",
     "text.inventory_item_groups.enum.icon.stacked": "Стопка",
     "text.inventory_item_groups.option.animation_interval": "Интервал смены предметов (сек.)",
+    "text.inventory_item_groups.option.remember_groups": "Запоминать открытые группы",
+    "text.inventory_item_groups.enum.remember_groups.never": "Никогда",
+    "text.inventory_item_groups.enum.remember_groups.screen": "До закрытия инвентаря",
+    "text.inventory_item_groups.enum.remember_groups.session": "До выхода из мира",
 
     "group_name.inventory_item_groups.logs": "Брёвна",
     "group_name.inventory_item_groups.woods": "Древесина",

@@ -1,6 +1,7 @@
 package io.github.bizcub.inventoryItemGroups.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import io.github.bizcub.inventoryItemGroups.Group;
 import io.github.bizcub.inventoryItemGroups.GroupResources;
 import io.github.bizcub.inventoryItemGroups.Main;
 import net.minecraft.client.Minecraft;
@@ -23,6 +24,11 @@ public class MinecraftMixin {
     private ReloadableResourceManager iig$registerGroups(ReloadableResourceManager manager) {
         manager.registerReloadListener((ResourceManagerReloadListener) GroupResources::reload);
         return manager;
+    }
+
+    @Inject(method = "disconnect(Lnet/minecraft/client/gui/screens/Screen;ZZ)V", at = @At("HEAD"))
+    private void iig$forgetExpandedGroups(CallbackInfo ci) {
+        Group.forgetExpanded();
     }
 
     @Inject(method = "tick", at = @At("TAIL"))
