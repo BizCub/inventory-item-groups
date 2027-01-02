@@ -1,9 +1,13 @@
 package io.github.bizcub.inventoryItemGroups.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import io.github.bizcub.inventoryItemGroups.GroupResources;
 import io.github.bizcub.inventoryItemGroups.Main;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
+import net.minecraft.server.packs.resources.ReloadableResourceManager;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -14,6 +18,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class MinecraftMixin {
 
     @Unique Screen newScreen;
+
+    @ModifyExpressionValue(method = "<init>", at = @At(value = "NEW", target = "net/minecraft/server/packs/resources/ReloadableResourceManager"))
+    private ReloadableResourceManager iig$registerGroups(ReloadableResourceManager manager) {
+        manager.registerReloadListener((ResourceManagerReloadListener) GroupResources::reload);
+        return manager;
+    }
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void iig$clearGroups(CallbackInfo ci) {

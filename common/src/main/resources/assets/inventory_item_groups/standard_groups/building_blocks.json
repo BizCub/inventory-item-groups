@@ -1,0 +1,102 @@
+{
+  "groups": [
+    {
+      "groupName": "logs",
+      "tabIds": ["minecraft:building_blocks", "minecraft:natural_blocks"],
+      "containedItems": ["#minecraft:logs", "#minecraft:bamboo_blocks", "_log", "_stem"],
+      "nonContainedItems": ["stripped", "_wood", "hyphae", "mushroom_stem"]
+    },
+    {
+      "groupName": "woods",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["wood", "hyphae"],
+      "nonContainedItems": ["stripped"]
+    },
+    {
+      "groupName": "stripped_logs",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["log", "stem", "bamboo_block"]
+    },
+    {
+      "groupName": "stripped_woods",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["wood", "hyphae"]
+    },
+    {
+      "groupName": "stairs",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:stairs"]
+    },
+    {
+      "groupName": "slabs",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:slabs"]
+    },
+    {
+      "groupName": "planks",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:planks"],
+      "equivalentItems": ["minecraft:bamboo_mosaic"]
+    },
+    {
+      "groupName": "fence_gates",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:fence_gates"]
+    },
+    {
+      "groupName": "fences",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:fences"]
+    },
+    {
+      "groupName": "trapdoors",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:trapdoors"]
+    },
+    {
+      "groupName": "doors",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:doors"]
+    },
+    {
+      "groupName": "pressure_plates",
+      "tabIds": ["minecraft:building_blocks", "minecraft:redstone_blocks"],
+      "containedItems": ["#minecraft:wooden_pressure_plates", "pressure_plate"]
+    },
+    {
+      "groupName": "buttons",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:buttons"]
+    },
+    {
+      "groupName": "bars",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:bars"]
+    },
+    {
+      "groupName": "chains",
+      "tabIds": ["minecraft:building_blocks", "minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:chains"]
+    },
+    {
+      "groupName": "copper",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["copper"]
+    },
+    {
+      "groupName": "walls",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["#minecraft:walls"]
+    },
+    {
+      "groupName": "decorative_stone",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["bricks", "chiseled", "tiles", "polished"]
+    },
+    {
+      "groupName": "sandstone",
+      "tabIds": ["minecraft:building_blocks"],
+      "containedItems": ["sandstone"]
+    }
+  ]
+}

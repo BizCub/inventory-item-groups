@@ -1,5 +1,11 @@
 {
     "text.inventory_item_groups.group.general": "Настройки Inventory Item Groups",
+    "text.inventory_item_groups.option.export_resource_pack": "Свои группы",
+    "text.inventory_item_groups.option.export_resource_pack.button": "Экспорт ресурспака",
+    "text.inventory_item_groups.export.empty": "Нет своих групп для экспорта",
+    "text.inventory_item_groups.export.success": "Файл %s сохранён в resourcepacks",
+    "text.inventory_item_groups.export.invalid": "Проверьте название, вкладки и предметы группы «%s»",
+    "text.inventory_item_groups.export.failed": "Не удалось сохранить ресурспак",
     "text.inventory_item_groups.option.groups": "Группы предметов",
     "text.inventory_item_groups.option.groups.element": "Группа предметов",
     "text.inventory_item_groups.option.groups.group_name": "Имя группы",

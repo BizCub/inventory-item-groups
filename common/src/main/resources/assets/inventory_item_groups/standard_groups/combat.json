@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "groupName": "swords",
+      "tabIds": ["minecraft:combat"],
+      "containedItems": ["#minecraft:swords"]
+    },
+    {
+      "groupName": "spears",
+      "tabIds": ["minecraft:combat"],
+      "containedItems": ["#minecraft:spears"]
+    },
+    {
+      "groupName": "helmets",
+      "tabIds": ["minecraft:combat"],
+      "containedItems": ["#minecraft:head_armor"]
+    },
+    {
+      "groupName": "chestplates",
+      "tabIds": ["minecraft:combat"],
+      "containedItems": ["#minecraft:chest_armor"]
+    },
+    {
+      "groupName": "leggings",
+      "tabIds": ["minecraft:combat"],
+      "containedItems": ["#minecraft:leg_armor"]
+    },
+    {
+      "groupName": "boots",
+      "tabIds": ["minecraft:combat"],
+      "containedItems": ["#minecraft:foot_armor"]
+    },
+    {
+      "groupName": "horse_armor",
+      "tabIds": ["minecraft:combat"],
+      "containedItems": ["horse_armor"]
+    },
+    {
+      "groupName": "nautilus_armor",
+      "tabIds": ["minecraft:combat"],
+      "containedItems": ["nautilus_armor"]
+    },
+    {
+      "groupName": "eggs",
+      "tabIds": ["minecraft:combat"],
+      "containedItems": ["#minecraft:eggs"]
+    },
+    {
+      "groupName": "tipped_arrows",
+      "tabIds": ["minecraft:combat"],
+      "equivalentItems": ["minecraft:tipped_arrow"]
+    }
+  ]
+}

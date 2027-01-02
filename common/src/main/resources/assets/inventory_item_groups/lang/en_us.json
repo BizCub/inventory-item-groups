@@ -1,5 +1,11 @@
 {
     "text.inventory_item_groups.group.general": "Inventory Item Groups Settings",
+    "text.inventory_item_groups.option.export_resource_pack": "Custom groups",
+    "text.inventory_item_groups.option.export_resource_pack.button": "Export resource pack",
+    "text.inventory_item_groups.export.empty": "No custom groups to export",
+    "text.inventory_item_groups.export.success": "Saved %s in resourcepacks",
+    "text.inventory_item_groups.export.invalid": "Check the group name, tabs and items. Group: %s",
+    "text.inventory_item_groups.export.failed": "Could not save the resource pack",
     "text.inventory_item_groups.option.groups": "Item groups",
     "text.inventory_item_groups.option.groups.element": "Item group",
     "text.inventory_item_groups.option.groups.group_name": "Group Name",

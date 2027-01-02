@@ -1,0 +1,73 @@
+{
+  "groups": [
+    {
+      "groupName": "dirt",
+      "tabIds": ["minecraft:natural_blocks"],
+      "version": 2,
+      "containedItems": ["#minecraft:dirt", "#minecraft:grass_blocks"],
+      "equivalentItems": ["minecraft:dirt_path", "minecraft:farmland"]
+    },
+    {
+      "groupName": "ice",
+      "tabIds": ["minecraft:natural_blocks"],
+      "version": 2,
+      "equivalentItems": ["minecraft:ice", "minecraft:packed_ice", "minecraft:blue_ice", "minecraft:brittle_ice"]
+    },
+    {
+      "groupName": "ores",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["#minecraft:ores", "raw_"],
+      "equivalentItems": ["minecraft:ancient_debris"]
+    },
+    {
+      "groupName": "mushrooms",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["#minecraft:mushrooms", "mushroom", "fungus"]
+    },
+    {
+      "groupName": "saplings",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["#minecraft:saplings"],
+      "nonContainedItems": ["azalea"]
+    },
+    {
+      "groupName": "ground_cover",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["fern", "_grass", "bush", "_sprouts", "hanging_moss", "_vines", "shrub"],
+      "nonContainedItems": ["_bush"]
+    },
+    {
+      "groupName": "seeds",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["seeds", "_pod"]
+    },
+    {
+      "groupName": "flowers",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["#minecraft:flowers"],
+      "nonContainedItems": ["#minecraft:leaves", "#minecraft:saplings", "chorus_flower", "spore_blossom"],
+      "equivalentItems": ["minecraft:crimson_roots", "minecraft:warped_roots"]
+    },
+    {
+      "groupName": "leaves",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["#minecraft:leaves"]
+    },
+    {
+      "groupName": "coral_blocks",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["coral_block"]
+    },
+    {
+      "groupName": "coral_decorations",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["coral"]
+    },
+    {
+      "groupName": "stone",
+      "tabIds": ["minecraft:natural_blocks"],
+      "containedItems": ["diorite", "andesite", "granite", "tuff", "basalt", "blackstone", "deepslate"],
+      "equivalentItems": ["minecraft:stone"]
+    }
+  ]
+}

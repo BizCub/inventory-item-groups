@@ -1,6 +1,6 @@
 package io.github.bizcub.inventoryItemGroups.config;
 
-import io.github.bizcub.inventoryItemGroups.Main;
+import io.github.bizcub.inventoryItemGroups.GroupResources;
 
 import java.util.List;
 
@@ -37,6 +37,6 @@ public interface Config {
     }
 
     default List<ItemGroup> groups() {
-        return Main.getDefaultGroups();
+        return GroupResources.defaultsAfter(0);
     }
 }

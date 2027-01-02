@@ -1,0 +1,29 @@
+{
+  "groups": [
+    {
+      "groupName": "dyes",
+      "tabIds": ["minecraft:ingredients"],
+      "containedItems": ["#minecraft:dyes"]
+    },
+    {
+      "groupName": "banner_patterns",
+      "tabIds": ["minecraft:ingredients"],
+      "containedItems": ["#minecraft:loom_patterns"]
+    },
+    {
+      "groupName": "pottery_sherds",
+      "tabIds": ["minecraft:ingredients"],
+      "containedItems": ["#minecraft:decorated_pot_sherds"]
+    },
+    {
+      "groupName": "smithing_templates",
+      "tabIds": ["minecraft:ingredients"],
+      "containedItems": ["smithing_template"]
+    },
+    {
+      "groupName": "enchanted_books",
+      "tabIds": ["minecraft:ingredients"],
+      "equivalentItems": ["minecraft:enchanted_book"]
+    }
+  ]
+}

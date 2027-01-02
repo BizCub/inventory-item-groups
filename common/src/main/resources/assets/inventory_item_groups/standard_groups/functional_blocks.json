@@ -1,0 +1,59 @@
+{
+  "groups": [
+    {
+      "groupName": "lanterns",
+      "tabIds": ["minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:lanterns"]
+    },
+    {
+      "groupName": "bulbs",
+      "tabIds": ["minecraft:functional_blocks", "minecraft:redstone_blocks"],
+      "containedItems": ["bulb"]
+    },
+    {
+      "groupName": "anvils",
+      "tabIds": ["minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:anvil"]
+    },
+    {
+      "groupName": "lightning_rods",
+      "tabIds": ["minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:lightning_rods"]
+    },
+    {
+      "groupName": "shelves",
+      "tabIds": ["minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:wooden_shelves"]
+    },
+    {
+      "groupName": "hanging_signs",
+      "tabIds": ["minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:hanging_signs"]
+    },
+    {
+      "groupName": "signs",
+      "tabIds": ["minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:signs"]
+    },
+    {
+      "groupName": "skulls",
+      "tabIds": ["minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:skulls"]
+    },
+    {
+      "groupName": "golem_statues",
+      "tabIds": ["minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:copper_golem_statues"]
+    },
+    {
+      "groupName": "infested_stone",
+      "tabIds": ["minecraft:functional_blocks"],
+      "containedItems": ["infested"]
+    },
+    {
+      "groupName": "paintings",
+      "tabIds": ["minecraft:functional_blocks"],
+      "equivalentItems": ["minecraft:painting"]
+    }
+  ]
+}

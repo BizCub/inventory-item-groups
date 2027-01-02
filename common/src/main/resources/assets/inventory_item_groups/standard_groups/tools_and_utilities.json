@@ -1,0 +1,70 @@
+{
+  "groups": [
+    {
+      "groupName": "shovels",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "containedItems": ["#minecraft:shovels"]
+    },
+    {
+      "groupName": "pickaxes",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "containedItems": ["#minecraft:pickaxes"]
+    },
+    {
+      "groupName": "hoes",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "containedItems": ["#minecraft:hoes"]
+    },
+    {
+      "groupName": "bundles",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "containedItems": ["#minecraft:bundles"]
+    },
+    {
+      "groupName": "harnesses",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "containedItems": ["#minecraft:harnesses"]
+    },
+    {
+      "groupName": "chest_boats",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "containedItems": ["#minecraft:chest_boats"]
+    },
+    {
+      "groupName": "boats",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "containedItems": ["#minecraft:boats"],
+      "nonContainedItems": ["#minecraft:chest_boats"]
+    },
+    {
+      "groupName": "minecarts",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "containedItems": ["minecart"]
+    },
+    {
+      "groupName": "discs",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "containedItems": ["disc"]
+    },
+    {
+      "groupName": "goat_horns",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "equivalentItems": ["minecraft:goat_horn"]
+    },
+    {
+      "groupName": "creature_buckets",
+      "tabIds": ["minecraft:tools_and_utilities"],
+      "equivalentItems": ["minecraft:cod_bucket", "minecraft:salmon_bucket", "minecraft:tropical_fish_bucket", "minecraft:pufferfish_bucket", "minecraft:axolotl_bucket", "minecraft:tadpole_bucket", "minecraft:sulfur_cube_bucket"]
+    },
+    {
+      "groupName": "axes",
+      "tabIds": ["minecraft:tools_and_utilities", "minecraft:combat"],
+      "containedItems": ["#minecraft:axes"]
+    },
+    {
+      "groupName": "firework_rockets",
+      "tabIds": ["minecraft:tools_and_utilities", "minecraft:combat"],
+      "equivalentItems": ["minecraft:firework_rocket"]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "groups": [
+    {
+      "groupName": "wool_stairs",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:wool_stairs"]
+    },
+    {
+      "groupName": "wool_slabs",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:wool_slabs"]
+    },
+    {
+      "groupName": "wool",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:wool"]
+    },
+    {
+      "groupName": "carpets",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:wool_carpets"]
+    },
+    {
+      "groupName": "glazed_terracotta",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:glazed_terracotta"]
+    },
+    {
+      "groupName": "terracotta",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:terracotta"]
+    },
+    {
+      "groupName": "concrete_powder",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:concrete_powders"]
+    },
+    {
+      "groupName": "concrete_stairs",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:concrete_stairs"]
+    },
+    {
+      "groupName": "concrete_slabs",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:concrete_slabs"]
+    },
+    {
+      "groupName": "concrete",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:concrete"]
+    },
+    {
+      "groupName": "glass_panes",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["glass_pane"]
+    },
+    {
+      "groupName": "glass",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["glass"]
+    },
+    {
+      "groupName": "cushions",
+      "tabIds": ["minecraft:colored_blocks"],
+      "containedItems": ["#minecraft:cushions"]
+    },
+    {
+      "groupName": "shulker_boxes",
+      "tabIds": ["minecraft:colored_blocks", "minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:shulker_boxes"]
+    },
+    {
+      "groupName": "candles",
+      "tabIds": ["minecraft:colored_blocks", "minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:candles"]
+    },
+    {
+      "groupName": "banners",
+      "tabIds": ["minecraft:colored_blocks", "minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:banners"]
+    },
+    {
+      "groupName": "beds",
+      "tabIds": ["minecraft:colored_blocks", "minecraft:functional_blocks"],
+      "containedItems": ["#minecraft:beds"],
+      "equivalentItems": ["minecraft:straw_bed"]
+    }
+  ]
+}

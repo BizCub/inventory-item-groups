@@ -1,0 +1,39 @@
+{
+  "groups": [
+    {
+      "groupName": "suspicious_stews",
+      "tabIds": ["minecraft:food_and_drinks"],
+      "equivalentItems": ["minecraft:suspicious_stew"]
+    },
+    {
+      "groupName": "ominous_bottles",
+      "tabIds": ["minecraft:food_and_drinks"],
+      "equivalentItems": ["minecraft:ominous_bottle"]
+    },
+    {
+      "groupName": "splash_potions",
+      "tabIds": ["minecraft:food_and_drinks"],
+      "equivalentItems": ["minecraft:splash_potion"]
+    },
+    {
+      "groupName": "lingering_potions",
+      "tabIds": ["minecraft:food_and_drinks"],
+      "equivalentItems": ["minecraft:lingering_potion"]
+    },
+    {
+      "groupName": "potions",
+      "tabIds": ["minecraft:food_and_drinks"],
+      "equivalentItems": ["minecraft:potion"]
+    },
+    {
+      "groupName": "cooked_food",
+      "tabIds": ["minecraft:food_and_drinks"],
+      "containedItems": ["cooked"]
+    },
+    {
+      "groupName": "raw_food",
+      "tabIds": ["minecraft:food_and_drinks"],
+      "equivalentItems": ["minecraft:beef", "minecraft:porkchop", "minecraft:mutton", "minecraft:chicken", "minecraft:rabbit", "minecraft:cod", "minecraft:salmon"]
+    }
+  ]
+}

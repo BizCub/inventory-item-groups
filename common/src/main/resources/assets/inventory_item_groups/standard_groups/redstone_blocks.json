@@ -1,0 +1,19 @@
+{
+  "groups": [
+    {
+      "groupName": "transport",
+      "tabIds": ["minecraft:redstone_blocks"],
+      "containedItems": ["minecart", "#minecraft:boats"]
+    },
+    {
+      "groupName": "chests",
+      "tabIds": ["minecraft:functional_blocks", "minecraft:redstone_blocks"],
+      "containedItems": ["chest"]
+    },
+    {
+      "groupName": "rails",
+      "tabIds": ["minecraft:redstone_blocks", "minecraft:tools_and_utilities"],
+      "containedItems": ["#minecraft:rails"]
+    }
+  ]
+}

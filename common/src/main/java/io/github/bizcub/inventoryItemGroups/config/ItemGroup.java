@@ -33,6 +33,16 @@ public class ItemGroup {
     @ListConfig(addToFront = true)
     public List<String> nonContainedItems = new ArrayList<>();
 
+    public ItemGroup copy() {
+        ItemGroup copy = new ItemGroup();
+        copy.groupName = groupName;
+        copy.tabIds.addAll(tabIds);
+        copy.equivalentItems.addAll(equivalentItems);
+        copy.containedItems.addAll(containedItems);
+        copy.nonContainedItems.addAll(nonContainedItems);
+        return copy;
+    }
+
     public boolean hasTab(String id) {
         return tabIds.contains(id);
     }
